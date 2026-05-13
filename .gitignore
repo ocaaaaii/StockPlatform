@@ -1,0 +1,38 @@
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ----- Virtualenv -----
+venv/
+.venv/
+env/
+ENV/
+
+# ----- IDE -----
+.vscode/
+.idea/
+*.swp
+
+# ----- Streamlit -----
+.streamlit/secrets.toml
+
+# ----- Cache / Data -----
+.cache/
+*.sqlite
+*.db
+data/raw/
+*.pkl
+
+# ----- OS -----
+.DS_Store
+Thumbs.db
+
+# ----- Jupyter -----
+.ipynb_checkpoints/

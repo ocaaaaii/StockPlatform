@@ -1,0 +1,1439 @@
+{
+  "_meta": {
+    "version": "2026-05-v2",
+    "description": "台股供應鏈圖譜 — 涵蓋 AI / CoWoS / HBM / 電動車 / 低軌衛星 / 重電 / 半導體設備 / IC設計 等十大主題。靈感參考 aistockmap.com，可手動編輯擴充。",
+    "node_fields": [
+      "code",
+      "name",
+      "industry",
+      "role",
+      "themes"
+    ],
+    "edge_relations": [
+      "upstream",
+      "downstream",
+      "partner"
+    ]
+  },
+  "companies": {
+    "2330": {
+      "name": "台積電",
+      "industry": "晶圓代工",
+      "role": "全球晶圓代工龍頭",
+      "themes": [
+        "AI 伺服器",
+        "CoWoS",
+        "HBM",
+        "先進封裝",
+        "蘋果鏈",
+        "權值股"
+      ]
+    },
+    "2317": {
+      "name": "鴻海",
+      "industry": "電子代工",
+      "role": "iPhone / AI 伺服器組裝",
+      "themes": [
+        "AI 伺服器",
+        "iPhone",
+        "蘋果鏈",
+        "電動車",
+        "權值股"
+      ]
+    },
+    "2454": {
+      "name": "聯發科",
+      "industry": "IC 設計",
+      "role": "手機 / AI 邊緣晶片",
+      "themes": [
+        "IC 設計",
+        "AI 伺服器",
+        "權值股"
+      ]
+    },
+    "2308": {
+      "name": "台達電",
+      "industry": "電源管理",
+      "role": "電源 + 充電樁 + 散熱",
+      "themes": [
+        "AI 伺服器",
+        "電動車",
+        "充電樁",
+        "電源管理",
+        "資料中心",
+        "權值股"
+      ]
+    },
+    "2382": {
+      "name": "廣達",
+      "industry": "電子代工",
+      "role": "AI 伺服器 ODM 龍頭",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    },
+    "3231": {
+      "name": "緯創",
+      "industry": "電子代工",
+      "role": "NB / AI 伺服器 ODM",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    },
+    "6669": {
+      "name": "緯穎",
+      "industry": "雲端伺服器",
+      "role": "AI 伺服器 ODM",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    },
+    "2376": {
+      "name": "技嘉",
+      "industry": "伺服器",
+      "role": "AI 伺服器品牌",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    },
+    "4938": {
+      "name": "和碩",
+      "industry": "電子代工",
+      "role": "iPhone 組裝",
+      "themes": [
+        "蘋果鏈",
+        "iPhone"
+      ]
+    },
+    "3017": {
+      "name": "奇鋐",
+      "industry": "散熱模組",
+      "role": "AI 散熱方案龍頭",
+      "themes": [
+        "AI 伺服器",
+        "散熱"
+      ]
+    },
+    "3653": {
+      "name": "健策",
+      "industry": "散熱模組",
+      "role": "散熱基板 / 均熱片",
+      "themes": [
+        "AI 伺服器",
+        "散熱"
+      ]
+    },
+    "3324": {
+      "name": "雙鴻",
+      "industry": "散熱模組",
+      "role": "水冷散熱",
+      "themes": [
+        "AI 伺服器",
+        "散熱"
+      ]
+    },
+    "8163": {
+      "name": "達方",
+      "industry": "散熱模組",
+      "role": "散熱風扇",
+      "themes": [
+        "散熱"
+      ]
+    },
+    "2303": {
+      "name": "聯電",
+      "industry": "晶圓代工",
+      "role": "成熟製程晶圓代工",
+      "themes": [
+        "晶圓代工",
+        "車用電子"
+      ]
+    },
+    "5347": {
+      "name": "世界先進",
+      "industry": "晶圓代工",
+      "role": "成熟製程",
+      "themes": [
+        "晶圓代工",
+        "電源管理",
+        "車用電子"
+      ]
+    },
+    "6488": {
+      "name": "環球晶",
+      "industry": "半導體材料",
+      "role": "矽晶圓",
+      "themes": [
+        "半導體設備"
+      ]
+    },
+    "6770": {
+      "name": "力積電",
+      "industry": "晶圓代工",
+      "role": "成熟製程 / 記憶體",
+      "themes": [
+        "晶圓代工",
+        "HBM"
+      ]
+    },
+    "3034": {
+      "name": "聯詠",
+      "industry": "IC 設計",
+      "role": "驅動 IC / SoC",
+      "themes": [
+        "IC 設計"
+      ]
+    },
+    "3035": {
+      "name": "智原",
+      "industry": "IC 設計",
+      "role": "ASIC 設計",
+      "themes": [
+        "IC 設計",
+        "AI ASIC"
+      ]
+    },
+    "3443": {
+      "name": "創意",
+      "industry": "IC 設計",
+      "role": "ASIC 設計 (台積轉投資)",
+      "themes": [
+        "IC 設計",
+        "AI ASIC",
+        "AI 伺服器"
+      ]
+    },
+    "3661": {
+      "name": "世芯-KY",
+      "industry": "IC 設計",
+      "role": "ASIC 設計服務",
+      "themes": [
+        "IC 設計",
+        "AI ASIC",
+        "AI 伺服器"
+      ]
+    },
+    "6533": {
+      "name": "晶心科",
+      "industry": "IC 設計",
+      "role": "CPU IP (RISC-V)",
+      "themes": [
+        "IC 設計",
+        "AI ASIC"
+      ]
+    },
+    "5269": {
+      "name": "祥碩",
+      "industry": "IC 設計",
+      "role": "USB / SATA 控制器",
+      "themes": [
+        "IC 設計"
+      ]
+    },
+    "6286": {
+      "name": "立锜",
+      "industry": "IC 設計",
+      "role": "電源管理 IC",
+      "themes": [
+        "IC 設計",
+        "電源管理"
+      ]
+    },
+    "2436": {
+      "name": "偉詮電",
+      "industry": "IC 設計",
+      "role": "電源管理 IC",
+      "themes": [
+        "IC 設計",
+        "電源管理"
+      ]
+    },
+    "6531": {
+      "name": "愛普",
+      "industry": "IC 設計",
+      "role": "DRAM IC",
+      "themes": [
+        "IC 設計",
+        "HBM"
+      ]
+    },
+    "8016": {
+      "name": "矽創",
+      "industry": "IC 設計",
+      "role": "驅動 IC",
+      "themes": [
+        "IC 設計"
+      ]
+    },
+    "6643": {
+      "name": "M31",
+      "industry": "IC 設計",
+      "role": "矽智財 IP",
+      "themes": [
+        "IC 設計"
+      ]
+    },
+    "3711": {
+      "name": "日月光投控",
+      "industry": "封測",
+      "role": "全球封測龍頭",
+      "themes": [
+        "AI 伺服器",
+        "CoWoS",
+        "先進封裝",
+        "封測"
+      ]
+    },
+    "2449": {
+      "name": "京元電子",
+      "industry": "封測",
+      "role": "測試廠",
+      "themes": [
+        "封測"
+      ]
+    },
+    "6147": {
+      "name": "頎邦",
+      "industry": "封測",
+      "role": "DDI 封測",
+      "themes": [
+        "封測"
+      ]
+    },
+    "3105": {
+      "name": "穩懋",
+      "industry": "化合物半導體",
+      "role": "GaAs 龍頭",
+      "themes": [
+        "低軌衛星",
+        "5G",
+        "光通訊"
+      ]
+    },
+    "8086": {
+      "name": "宏捷科",
+      "industry": "化合物半導體",
+      "role": "GaAs 晶圓代工",
+      "themes": [
+        "低軌衛星",
+        "5G"
+      ]
+    },
+    "8261": {
+      "name": "富鼎",
+      "industry": "MOSFET",
+      "role": "功率半導體",
+      "themes": [
+        "電動車",
+        "電源管理"
+      ]
+    },
+    "3037": {
+      "name": "欣興",
+      "industry": "PCB",
+      "role": "ABF 載板龍頭",
+      "themes": [
+        "AI 伺服器",
+        "CoWoS",
+        "ABF 載板",
+        "PCB"
+      ]
+    },
+    "3189": {
+      "name": "景碩",
+      "industry": "PCB",
+      "role": "ABF 載板",
+      "themes": [
+        "ABF 載板",
+        "PCB"
+      ]
+    },
+    "8046": {
+      "name": "南電",
+      "industry": "PCB",
+      "role": "ABF 載板",
+      "themes": [
+        "ABF 載板",
+        "PCB"
+      ]
+    },
+    "6213": {
+      "name": "聯茂",
+      "industry": "PCB 材料",
+      "role": "銅箔基板 CCL",
+      "themes": [
+        "AI 伺服器",
+        "PCB"
+      ]
+    },
+    "2492": {
+      "name": "華新科",
+      "industry": "被動元件",
+      "role": "MLCC",
+      "themes": [
+        "AI 伺服器",
+        "電動車"
+      ]
+    },
+    "2327": {
+      "name": "國巨",
+      "industry": "被動元件",
+      "role": "MLCC / 電阻全球龍頭",
+      "themes": [
+        "AI 伺服器",
+        "電動車",
+        "權值股"
+      ]
+    },
+    "1503": {
+      "name": "士電",
+      "industry": "重電",
+      "role": "變壓器 / 電網",
+      "themes": [
+        "重電",
+        "電網",
+        "資料中心",
+        "電動車"
+      ]
+    },
+    "1504": {
+      "name": "東元",
+      "industry": "重電",
+      "role": "馬達 / 電動車",
+      "themes": [
+        "重電",
+        "電動車"
+      ]
+    },
+    "1513": {
+      "name": "中興電",
+      "industry": "重電",
+      "role": "GIS 氣體絕緣開關",
+      "themes": [
+        "重電",
+        "電網"
+      ]
+    },
+    "1519": {
+      "name": "華城",
+      "industry": "重電",
+      "role": "變壓器",
+      "themes": [
+        "重電",
+        "電網",
+        "資料中心"
+      ]
+    },
+    "1605": {
+      "name": "華新",
+      "industry": "電纜",
+      "role": "電力電纜 / 銅",
+      "themes": [
+        "重電",
+        "電網"
+      ]
+    },
+    "1611": {
+      "name": "中電",
+      "industry": "重電",
+      "role": "高壓配電",
+      "themes": [
+        "重電",
+        "電網"
+      ]
+    },
+    "1589": {
+      "name": "永冠-KY",
+      "industry": "風電鑄件",
+      "role": "風電 / 重工",
+      "themes": [
+        "重電",
+        "綠能"
+      ]
+    },
+    "2207": {
+      "name": "和泰車",
+      "industry": "汽車經銷",
+      "role": "Toyota 經銷",
+      "themes": [
+        "電動車",
+        "汽車"
+      ]
+    },
+    "2231": {
+      "name": "為升",
+      "industry": "車用感測",
+      "role": "胎壓感測器 TPMS",
+      "themes": [
+        "電動車",
+        "車用電子"
+      ]
+    },
+    "1536": {
+      "name": "和大",
+      "industry": "汽車零件",
+      "role": "傳動齒輪",
+      "themes": [
+        "電動車",
+        "車用電子"
+      ]
+    },
+    "3552": {
+      "name": "同致",
+      "industry": "車用感測",
+      "role": "汽車雷達",
+      "themes": [
+        "電動車",
+        "車用電子"
+      ]
+    },
+    "2360": {
+      "name": "致茂",
+      "industry": "半導體設備",
+      "role": "電源測試設備",
+      "themes": [
+        "半導體設備",
+        "電動車"
+      ]
+    },
+    "8076": {
+      "name": "伍豐",
+      "industry": "POS / 工控",
+      "role": "汽車工業電腦",
+      "themes": [
+        "電動車"
+      ]
+    },
+    "6285": {
+      "name": "啟碁",
+      "industry": "通訊",
+      "role": "低軌衛星終端 / WiFi",
+      "themes": [
+        "低軌衛星",
+        "5G"
+      ]
+    },
+    "2345": {
+      "name": "智邦",
+      "industry": "網通",
+      "role": "資料中心交換器",
+      "themes": [
+        "AI 伺服器",
+        "資料中心",
+        "5G"
+      ]
+    },
+    "3704": {
+      "name": "合勤控",
+      "industry": "網通",
+      "role": "網通設備",
+      "themes": [
+        "5G"
+      ]
+    },
+    "2419": {
+      "name": "仲琦",
+      "industry": "網通",
+      "role": "光通訊 / 衛星",
+      "themes": [
+        "低軌衛星",
+        "光通訊"
+      ]
+    },
+    "3033": {
+      "name": "威健",
+      "industry": "IC 通路",
+      "role": "通路商",
+      "themes": [
+        "IC 通路"
+      ]
+    },
+    "3036": {
+      "name": "文曄",
+      "industry": "IC 通路",
+      "role": "全球前三 IC 通路",
+      "themes": [
+        "IC 通路"
+      ]
+    },
+    "3702": {
+      "name": "大聯大",
+      "industry": "IC 通路",
+      "role": "亞太最大 IC 通路",
+      "themes": [
+        "IC 通路"
+      ]
+    },
+    "3008": {
+      "name": "大立光",
+      "industry": "光學",
+      "role": "手機鏡頭龍頭",
+      "themes": [
+        "蘋果鏈",
+        "iPhone"
+      ]
+    },
+    "3406": {
+      "name": "玉晶光",
+      "industry": "光學",
+      "role": "鏡頭",
+      "themes": [
+        "蘋果鏈"
+      ]
+    },
+    "2474": {
+      "name": "可成",
+      "industry": "機殼",
+      "role": "鋁鎂機殼",
+      "themes": [
+        "蘋果鏈",
+        "iPhone"
+      ]
+    },
+    "2354": {
+      "name": "鴻準",
+      "industry": "機殼",
+      "role": "鴻海集團",
+      "themes": [
+        "蘋果鏈"
+      ]
+    },
+    "3673": {
+      "name": "TPK-KY",
+      "industry": "觸控",
+      "role": "觸控面板",
+      "themes": [
+        "蘋果鏈"
+      ]
+    },
+    "2881": {
+      "name": "富邦金",
+      "industry": "金融",
+      "role": "金控",
+      "themes": [
+        "金融",
+        "權值股"
+      ]
+    },
+    "2882": {
+      "name": "國泰金",
+      "industry": "金融",
+      "role": "金控",
+      "themes": [
+        "金融",
+        "權值股"
+      ]
+    },
+    "2884": {
+      "name": "玉山金",
+      "industry": "金融",
+      "role": "金控",
+      "themes": [
+        "金融"
+      ]
+    },
+    "2885": {
+      "name": "元大金",
+      "industry": "金融",
+      "role": "金控 / 證券",
+      "themes": [
+        "金融"
+      ]
+    },
+    "2887": {
+      "name": "台新金",
+      "industry": "金融",
+      "role": "金控",
+      "themes": [
+        "金融"
+      ]
+    },
+    "2891": {
+      "name": "中信金",
+      "industry": "金融",
+      "role": "金控",
+      "themes": [
+        "金融",
+        "權值股"
+      ]
+    },
+    "2412": {
+      "name": "中華電",
+      "industry": "電信",
+      "role": "電信龍頭",
+      "themes": [
+        "5G",
+        "權值股",
+        "高股息 ETF"
+      ]
+    },
+    "3045": {
+      "name": "台灣大",
+      "industry": "電信",
+      "role": "電信",
+      "themes": [
+        "5G"
+      ]
+    },
+    "4904": {
+      "name": "遠傳",
+      "industry": "電信",
+      "role": "電信",
+      "themes": [
+        "5G"
+      ]
+    },
+    "2002": {
+      "name": "中鋼",
+      "industry": "鋼鐵",
+      "role": "鋼鐵龍頭",
+      "themes": [
+        "鋼鐵",
+        "權值股"
+      ]
+    },
+    "1301": {
+      "name": "台塑",
+      "industry": "石化",
+      "role": "石化",
+      "themes": [
+        "塑化",
+        "權值股"
+      ]
+    },
+    "1303": {
+      "name": "南亞",
+      "industry": "塑化 / PCB",
+      "role": "塑化 / CCL",
+      "themes": [
+        "塑化",
+        "PCB"
+      ]
+    },
+    "1216": {
+      "name": "統一",
+      "industry": "食品",
+      "role": "食品龍頭",
+      "themes": [
+        "食品",
+        "權值股"
+      ]
+    },
+    "2912": {
+      "name": "統一超",
+      "industry": "零售",
+      "role": "便利商店",
+      "themes": [
+        "零售"
+      ]
+    },
+    "1101": {
+      "name": "台泥",
+      "industry": "水泥",
+      "role": "水泥 / 儲能",
+      "themes": [
+        "水泥",
+        "綠能"
+      ]
+    },
+    "2603": {
+      "name": "長榮",
+      "industry": "航運",
+      "role": "貨櫃輪",
+      "themes": [
+        "航運"
+      ]
+    },
+    "2609": {
+      "name": "陽明",
+      "industry": "航運",
+      "role": "貨櫃輪",
+      "themes": [
+        "航運"
+      ]
+    },
+    "2615": {
+      "name": "萬海",
+      "industry": "航運",
+      "role": "貨櫃輪",
+      "themes": [
+        "航運"
+      ]
+    },
+    "2618": {
+      "name": "長榮航",
+      "industry": "航空",
+      "role": "航空運輸",
+      "themes": [
+        "航空"
+      ]
+    },
+    "2610": {
+      "name": "華航",
+      "industry": "航空",
+      "role": "航空運輸",
+      "themes": [
+        "航空"
+      ]
+    },
+    "3211": {
+      "name": "順達",
+      "industry": "電池模組",
+      "role": "筆電 / 伺服器電池",
+      "themes": [
+        "AI 伺服器"
+      ]
+    },
+    "0050": {
+      "name": "元大台灣50",
+      "industry": "ETF",
+      "role": "市值型 ETF",
+      "themes": [
+        "權值股"
+      ]
+    },
+    "0056": {
+      "name": "元大高股息",
+      "industry": "ETF",
+      "role": "高股息 ETF",
+      "themes": [
+        "高股息 ETF"
+      ]
+    },
+    "00878": {
+      "name": "國泰永續高股息",
+      "industry": "ETF",
+      "role": "ESG 高股息 ETF",
+      "themes": [
+        "高股息 ETF"
+      ]
+    },
+    "00919": {
+      "name": "群益台灣精選高息",
+      "industry": "ETF",
+      "role": "高股息 ETF",
+      "themes": [
+        "高股息 ETF"
+      ]
+    },
+    "00929": {
+      "name": "復華台灣科技優息",
+      "industry": "ETF",
+      "role": "科技高股息 ETF",
+      "themes": [
+        "高股息 ETF"
+      ]
+    },
+    "00940": {
+      "name": "元大台灣價值高息",
+      "industry": "ETF",
+      "role": "高股息 ETF",
+      "themes": [
+        "高股息 ETF"
+      ]
+    },
+    "TSLA": {
+      "name": "Tesla",
+      "industry": "電動車",
+      "role": "電動車品牌龍頭",
+      "themes": [
+        "電動車"
+      ]
+    },
+    "NVDA": {
+      "name": "NVIDIA",
+      "industry": "AI GPU",
+      "role": "AI 加速卡龍頭",
+      "themes": [
+        "AI 伺服器",
+        "CoWoS",
+        "AI ASIC"
+      ]
+    },
+    "AMD": {
+      "name": "AMD",
+      "industry": "AI / CPU",
+      "role": "CPU / GPU",
+      "themes": [
+        "AI 伺服器",
+        "CoWoS"
+      ]
+    },
+    "AAPL": {
+      "name": "Apple",
+      "industry": "消費電子",
+      "role": "iPhone / Mac",
+      "themes": [
+        "iPhone",
+        "蘋果鏈"
+      ]
+    },
+    "STAR": {
+      "name": "Starlink",
+      "industry": "低軌衛星",
+      "role": "衛星寬頻",
+      "themes": [
+        "低軌衛星"
+      ]
+    },
+    "MSFT": {
+      "name": "Microsoft",
+      "industry": "雲端",
+      "role": "Azure",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    },
+    "GOOG": {
+      "name": "Alphabet",
+      "industry": "雲端",
+      "role": "GCP",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    },
+    "META": {
+      "name": "Meta",
+      "industry": "社群 / AI",
+      "role": "AI 訓練 / 雲端",
+      "themes": [
+        "AI 伺服器"
+      ]
+    },
+    "AMZN": {
+      "name": "Amazon",
+      "industry": "雲端",
+      "role": "AWS",
+      "themes": [
+        "AI 伺服器",
+        "資料中心"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "from": "2330",
+      "to": "NVDA",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "代工 H100 / B200"
+    },
+    {
+      "from": "2330",
+      "to": "AMD",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "AMD MI300"
+    },
+    {
+      "from": "2330",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "iPhone",
+      "note": "A / M 系列獨家"
+    },
+    {
+      "from": "2330",
+      "to": "2454",
+      "relation": "downstream",
+      "theme": "IC 設計",
+      "note": "聯發科委由台積代工"
+    },
+    {
+      "from": "2330",
+      "to": "3443",
+      "relation": "downstream",
+      "theme": "AI ASIC",
+      "note": "創意 ASIC tape-out"
+    },
+    {
+      "from": "2330",
+      "to": "3661",
+      "relation": "downstream",
+      "theme": "AI ASIC",
+      "note": "世芯 ASIC tape-out"
+    },
+    {
+      "from": "3037",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "CoWoS",
+      "note": "欣興 ABF 載板"
+    },
+    {
+      "from": "3189",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "ABF 載板",
+      "note": "景碩"
+    },
+    {
+      "from": "8046",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "ABF 載板",
+      "note": "南電"
+    },
+    {
+      "from": "3711",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "CoWoS",
+      "note": "日月光封測"
+    },
+    {
+      "from": "2449",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "封測",
+      "note": "京元電測試"
+    },
+    {
+      "from": "6147",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "封測",
+      "note": "頎邦"
+    },
+    {
+      "from": "6213",
+      "to": "3037",
+      "relation": "downstream",
+      "theme": "PCB",
+      "note": "聯茂 CCL → 欣興"
+    },
+    {
+      "from": "6488",
+      "to": "2330",
+      "relation": "downstream",
+      "theme": "半導體設備",
+      "note": "環球晶矽晶圓"
+    },
+    {
+      "from": "NVDA",
+      "to": "6669",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "緯穎組裝"
+    },
+    {
+      "from": "NVDA",
+      "to": "3231",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "緯創 ODM"
+    },
+    {
+      "from": "NVDA",
+      "to": "2382",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "廣達 ODM"
+    },
+    {
+      "from": "NVDA",
+      "to": "2376",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "技嘉品牌伺服器"
+    },
+    {
+      "from": "NVDA",
+      "to": "2345",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "智邦交換器"
+    },
+    {
+      "from": "AMD",
+      "to": "2382",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "AMD GPU → 廣達"
+    },
+    {
+      "from": "AMD",
+      "to": "3231",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "AMD GPU → 緯創"
+    },
+    {
+      "from": "NVDA",
+      "to": "AMZN",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "AWS"
+    },
+    {
+      "from": "NVDA",
+      "to": "MSFT",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "Azure"
+    },
+    {
+      "from": "NVDA",
+      "to": "GOOG",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "GCP"
+    },
+    {
+      "from": "NVDA",
+      "to": "META",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "Meta 訓練"
+    },
+    {
+      "from": "3017",
+      "to": "6669",
+      "relation": "downstream",
+      "theme": "散熱",
+      "note": "奇鋐散熱"
+    },
+    {
+      "from": "3017",
+      "to": "3231",
+      "relation": "downstream",
+      "theme": "散熱",
+      "note": "奇鋐散熱"
+    },
+    {
+      "from": "3017",
+      "to": "2382",
+      "relation": "downstream",
+      "theme": "散熱",
+      "note": "奇鋐散熱"
+    },
+    {
+      "from": "3653",
+      "to": "6669",
+      "relation": "downstream",
+      "theme": "散熱",
+      "note": "健策均熱片"
+    },
+    {
+      "from": "3324",
+      "to": "2382",
+      "relation": "downstream",
+      "theme": "散熱",
+      "note": "雙鴻水冷"
+    },
+    {
+      "from": "8163",
+      "to": "3231",
+      "relation": "downstream",
+      "theme": "散熱",
+      "note": "達方風扇"
+    },
+    {
+      "from": "3211",
+      "to": "3231",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "順達電池"
+    },
+    {
+      "from": "2308",
+      "to": "6669",
+      "relation": "downstream",
+      "theme": "電源管理",
+      "note": "台達電 PSU"
+    },
+    {
+      "from": "2308",
+      "to": "3231",
+      "relation": "downstream",
+      "theme": "電源管理",
+      "note": "台達電 PSU"
+    },
+    {
+      "from": "2308",
+      "to": "2382",
+      "relation": "downstream",
+      "theme": "電源管理",
+      "note": "台達電 PSU"
+    },
+    {
+      "from": "2492",
+      "to": "6669",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "華新科 MLCC"
+    },
+    {
+      "from": "2327",
+      "to": "6669",
+      "relation": "downstream",
+      "theme": "AI 伺服器",
+      "note": "國巨 MLCC"
+    },
+    {
+      "from": "1503",
+      "to": "MSFT",
+      "relation": "downstream",
+      "theme": "資料中心",
+      "note": "士電變壓器"
+    },
+    {
+      "from": "1503",
+      "to": "GOOG",
+      "relation": "downstream",
+      "theme": "資料中心",
+      "note": "Google DC"
+    },
+    {
+      "from": "1519",
+      "to": "AMZN",
+      "relation": "downstream",
+      "theme": "資料中心",
+      "note": "華城變壓器"
+    },
+    {
+      "from": "1519",
+      "to": "MSFT",
+      "relation": "downstream",
+      "theme": "資料中心",
+      "note": "華城變壓器"
+    },
+    {
+      "from": "1513",
+      "to": "1503",
+      "relation": "partner",
+      "theme": "電網",
+      "note": "中興電 GIS"
+    },
+    {
+      "from": "1605",
+      "to": "1503",
+      "relation": "upstream",
+      "theme": "電網",
+      "note": "華新電纜"
+    },
+    {
+      "from": "TSLA",
+      "to": "2317",
+      "relation": "downstream",
+      "theme": "電動車",
+      "note": "鴻海 MIH"
+    },
+    {
+      "from": "2308",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "充電樁",
+      "note": "Tesla 充電樁"
+    },
+    {
+      "from": "1504",
+      "to": "2317",
+      "relation": "downstream",
+      "theme": "電動車",
+      "note": "東元馬達"
+    },
+    {
+      "from": "2231",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "車用電子",
+      "note": "為升 TPMS"
+    },
+    {
+      "from": "1536",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "電動車",
+      "note": "和大齒輪"
+    },
+    {
+      "from": "8261",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "電動車",
+      "note": "富鼎 MOSFET"
+    },
+    {
+      "from": "5347",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "車用電子",
+      "note": "世界先進 PMIC"
+    },
+    {
+      "from": "3552",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "車用電子",
+      "note": "同致雷達"
+    },
+    {
+      "from": "2360",
+      "to": "TSLA",
+      "relation": "downstream",
+      "theme": "電動車",
+      "note": "致茂電源測試"
+    },
+    {
+      "from": "3105",
+      "to": "STAR",
+      "relation": "downstream",
+      "theme": "低軌衛星",
+      "note": "穩懋 GaAs"
+    },
+    {
+      "from": "8086",
+      "to": "STAR",
+      "relation": "downstream",
+      "theme": "低軌衛星",
+      "note": "宏捷科 GaAs"
+    },
+    {
+      "from": "6285",
+      "to": "STAR",
+      "relation": "downstream",
+      "theme": "低軌衛星",
+      "note": "啟碁終端"
+    },
+    {
+      "from": "2419",
+      "to": "STAR",
+      "relation": "downstream",
+      "theme": "低軌衛星",
+      "note": "仲琦光通訊"
+    },
+    {
+      "from": "2308",
+      "to": "STAR",
+      "relation": "downstream",
+      "theme": "低軌衛星",
+      "note": "電源系統"
+    },
+    {
+      "from": "3034",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "蘋果鏈",
+      "note": "聯詠驅動 IC"
+    },
+    {
+      "from": "3008",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "蘋果鏈",
+      "note": "大立光鏡頭"
+    },
+    {
+      "from": "3406",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "蘋果鏈",
+      "note": "玉晶光鏡頭"
+    },
+    {
+      "from": "2474",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "蘋果鏈",
+      "note": "可成機殼"
+    },
+    {
+      "from": "4938",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "iPhone",
+      "note": "和碩組裝"
+    },
+    {
+      "from": "2354",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "蘋果鏈",
+      "note": "鴻準機構件"
+    },
+    {
+      "from": "3673",
+      "to": "AAPL",
+      "relation": "downstream",
+      "theme": "蘋果鏈",
+      "note": "TPK 觸控"
+    },
+    {
+      "from": "2454",
+      "to": "3443",
+      "relation": "partner",
+      "theme": "AI ASIC",
+      "note": "聯發科 + 創意"
+    },
+    {
+      "from": "2454",
+      "to": "3661",
+      "relation": "partner",
+      "theme": "AI ASIC",
+      "note": "聯發科 + 世芯"
+    },
+    {
+      "from": "6533",
+      "to": "3443",
+      "relation": "partner",
+      "theme": "IC 設計",
+      "note": "晶心 IP"
+    },
+    {
+      "from": "5269",
+      "to": "2303",
+      "relation": "downstream",
+      "theme": "IC 設計",
+      "note": "祥碩 → 聯電"
+    },
+    {
+      "from": "2436",
+      "to": "5347",
+      "relation": "downstream",
+      "theme": "IC 設計",
+      "note": "偉詮電 PMIC"
+    },
+    {
+      "from": "6286",
+      "to": "5347",
+      "relation": "downstream",
+      "theme": "電源管理",
+      "note": "立锜 PMIC"
+    },
+    {
+      "from": "3036",
+      "to": "2454",
+      "relation": "partner",
+      "theme": "IC 通路",
+      "note": "文曄代理聯發科"
+    },
+    {
+      "from": "3702",
+      "to": "3034",
+      "relation": "partner",
+      "theme": "IC 通路",
+      "note": "大聯大代理聯詠"
+    },
+    {
+      "from": "6770",
+      "to": "META",
+      "relation": "downstream",
+      "theme": "HBM",
+      "note": "力積電 (情境性)"
+    },
+    {
+      "from": "6531",
+      "to": "6770",
+      "relation": "downstream",
+      "theme": "HBM",
+      "note": "愛普 IP"
+    }
+  ]
+}
