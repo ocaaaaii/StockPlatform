@@ -1,24 +1,21 @@
 """
-每日定時更新腳本 (Phase 5 完整版)
-==================================
-跑一次會做這些事：
-    1. 預熱 yfinance 快取：把自選股的歷史價量重抓一次
-    2. 抓今日三大法人 + 融資融券 (TWSE API) — 全市場一次撈
-    3. 對自選股更新基本面快照 (yfinance) + 月營收 (TWSE)
-    4. 爬 Yahoo + 鉅亨網最新新聞，寫入 SQLite
-    5. 跑自選股的 RandomForest 預測，記錄到 log
-    6. 輸出今日簡訊摘要 (印出 + 寫到 logs/)
-
-如何排程：
-    Windows: 工作排程器 (Task Scheduler) — 詳見 README
-    Mac/Linux: crontab
+每日定時更新腳本 (Phase 5+)
+============================
+跑一次會做：
+    1. 每 7 天更新一次全市場代號表
+    2. 預熱 yfinance 快取
+    3. 抓三大法人 + 融資融券 (TWSE)
+    4. 更新基本面快照 + 月營收
+    5. 爬 Yahoo + 鉅亨網新聞
+    6. 跑 RandomForest 預測
 
 直接執行：
     python scripts/daily_update.py
-    python scripts/daily_update.py --no-ai      # 跳過 AI 預測
-    python scripts/daily_update.py --no-chips   # 跳過籌碼面
-    python scripts/daily_update.py --no-fund    # 跳過基本面
-    python scripts/daily_update.py --no-news    # 跳過爬新聞
+    python scripts/daily_update.py --no-ai
+    python scripts/daily_update.py --no-chips
+    python scripts/daily_update.py --no-fund
+    python scripts/daily_update.py --no-news
+    python scripts/daily_update.py --update-master   # 強制更新代號表
 """
 
 from __future__ import annotations
@@ -56,13 +53,8 @@ def log(msg, fh=None):
         fh.write(line + "\n")
 
 
-def update_market_master(fh, force: bool = False):
-    """更新全市場代號表 (上市 + 上櫃)。
-    預設每週一才執行；force=True 則強制更新。
-    """
-    from datetime import date as _date
-    today = _date.today()
-
+def update_market_master(fh, force=False):
+    """更新全市場代號表 (上市 + 上櫃)。預設每 7 天才執行；force=True 則強制。"""
     db = get_db()
     try:
         from storage import MasterRepo
@@ -73,18 +65,16 @@ def update_market_master(fh, force: bool = False):
 
     repo = MasterRepo(db)
 
-    # 檢查最後更新時間：超過 7 天才重抓
     if not force:
-        row = db.execute(
-            "SELECT MAX(updated_at) FROM stocks_master"
-        ).fetchone()
+        row = db.execute("SELECT MAX(updated_at) FROM stocks_master").fetchone()
         last_str = row[0] if row else None
         if last_str:
             try:
                 last_dt = datetime.fromisoformat(last_str.split(".")[0])
                 age_days = (datetime.now() - last_dt).days
                 if age_days < 7:
-                    log(f"📇 代號表已是最新 ({age_days} 天前更新，共 {repo.count()} 檔) — 跳過", fh)
+                    log(f"📇 代號表已是最新 ({age_days} 天前更新，"
+                        f"共 {repo.count()} 檔) — 跳過", fh)
                     return
             except (ValueError, AttributeError):
                 pass
@@ -92,7 +82,8 @@ def update_market_master(fh, force: bool = False):
     log("📇 更新全市場代號表 (上市 + 上櫃)...", fh)
     try:
         stats = MarketRegistry.refresh_db(db)
-        log(f"  ✅ 上市 {stats['listed']} 檔 + 上櫃 {stats['otc']} 檔 = {stats['total']} 檔", fh)
+        log(f"  ✅ 上市 {stats['listed']} + 上櫃 {stats['otc']} "
+            f"= {stats['total']} 檔", fh)
     except Exception as e:
         log(f"  ⚠️ 失敗：{type(e).__name__}: {e}", fh)
 
@@ -111,7 +102,6 @@ def update_quotes(fetcher, codes, fh):
 
 
 def update_chips(codes, fh):
-    """三大法人 + 融資融券 (TWSE 全市場一次撈，再過濾自選股)。"""
     log("💼 抓取三大法人 + 融資融券 (TWSE API)...", fh)
     try:
         from chips import ChipsFetcher
@@ -153,7 +143,6 @@ def update_chips(codes, fh):
 
 
 def update_fundamentals(codes, fh):
-    """估值快照 (yfinance) + 月營收 (TWSE)。"""
     log("💎 抓取基本面 (yfinance) + 月營收 (TWSE)...", fh)
     try:
         from fundamentals import FundamentalsFetcher
@@ -185,7 +174,6 @@ def update_fundamentals(codes, fh):
             log(f"  ⚠️ {code} 估值失敗: {type(e).__name__}", fh)
     log(f"  💾 估值快照寫入：{saved_v}/{len(codes)}", fh)
 
-    # 月營收 (全市場一次撈)
     try:
         all_rev = f.monthly_revenue_all()
         log(f"  TWSE 月營收：全市場 {len(all_rev)} 檔", fh)
@@ -196,7 +184,8 @@ def update_fundamentals(codes, fh):
                 rev_repo.upsert(MonthlyRevenue(
                     code=r.code, period=r.period, revenue=r.revenue,
                     yoy_pct=r.yoy_pct, mom_pct=r.mom_pct,
-                    cumulative=r.cumulative, cumulative_yoy_pct=r.cumulative_yoy_pct,
+                    cumulative=r.cumulative,
+                    cumulative_yoy_pct=r.cumulative_yoy_pct,
                 ))
                 saved_r += 1
         log(f"  💾 月營收寫入：{saved_r}/{len(codes)}", fh)
@@ -298,27 +287,23 @@ def main():
         log(f"每日更新開始 — {datetime.now().isoformat(timespec='seconds')}", fh)
         log("=" * 60, fh)
 
-        db = get_db()
-
-        # 0) 全市場代號表 (預設每 7 天才更新一次)
+        # 0) 全市場代號表
         update_market_master(fh, force=args.update_master)
 
+        db = get_db()
         codes = WatchlistRepo(db).codes()
-        log(f"📋 自選股 {len(codes)} 檔: {', '.join(codes) if codes else '(空清單)'}", fh)
+        log(f"📋 自選股 {len(codes)} 檔: "
+            f"{', '.join(codes) if codes else '(空清單)'}", fh)
 
         fetcher = TWStockFetcher()
         if codes:
             update_quotes(fetcher, codes, fh)
-
         if not args.no_chips and codes:
             update_chips(codes, fh)
-
         if not args.no_fund and codes:
             update_fundamentals(codes, fh)
-
         if not args.no_news:
             update_news(fh)
-
         if not args.no_ai and codes:
             update_predictions(codes, fetcher, fh)
 

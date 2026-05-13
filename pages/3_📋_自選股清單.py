@@ -1,8 +1,8 @@
 """
-自選股清單頁 (Phase 3：SQLite 持久化版)
-==========================================
-批次監控多檔股票，顯示現價、漲跌幅、RSI、均線排列。
-資料寫入 data/stocks.db，跨重啟保留。
+自選股清單頁 (Phase 3+5+)
+==========================
+- 名稱/代號搜尋 (autocomplete)
+- SQLite 持久化
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ st.set_page_config(page_title="自選股清單", page_icon="📋", layout="wide"
 apply_cream_theme()
 
 st.title("📋 自選股清單")
-st.caption("批次監控多檔股票的即時表現與技術指標訊號 — 持久化於 SQLite。")
+st.caption("批次監控多檔股票 — 支援中文名稱搜尋、持久化於 SQLite。")
 
 
 @st.cache_resource
@@ -29,7 +29,6 @@ def _db():
 db = _db()
 repo = WatchlistRepo(db)
 
-# 第一次使用就塞預設清單
 if not repo.codes():
     for default_code in ["2330", "2317", "2454", "2882", "0050"]:
         repo.add(default_code)
@@ -52,7 +51,6 @@ with edit_col3:
 
 fetcher = TWStockFetcher()
 
-# 顯示搜尋結果讓使用者點選
 selected_code = None
 if search_query and len(search_query.strip()) >= 1:
     results = fetcher.search(search_query.strip(), limit=12)
@@ -63,12 +61,10 @@ if search_query and len(search_query.strip()) >= 1:
             options=options,
             horizontal=True,
             key="watchlist_chosen",
-            label_visibility="visible",
         )
-        # 從選項解出 code
         selected_code = chosen.split()[0] if chosen else None
     else:
-        st.warning(f"❌ 找不到「{search_query}」— 請先到「📖 使用說明」按下方法更新代號表")
+        st.warning(f"❌ 找不到「{search_query}」— 請先到「📖 使用說明」更新代號表")
 
 if add_btn:
     code_to_add = selected_code or (search_query.strip() if search_query else None)
@@ -89,25 +85,23 @@ if items:
     chip_cols = st.columns(min(8, max(1, len(items))))
     for i, item in enumerate(items):
         with chip_cols[i % len(chip_cols)]:
-            label = f"❌ {item.code}"
-            if st.button(label, key=f"rm_{item.code}", use_container_width=True):
+            if st.button(f"❌ {item.code}", key=f"rm_{item.code}",
+                         use_container_width=True):
                 repo.remove(item.code)
                 st.rerun()
 
 st.divider()
 
-
-# 抓資料 + 顯示
 codes = [it.code for it in items]
 if not codes:
-    st.info("清單中沒有任何股票，請從上方新增。")
+    st.info("清單中沒有任何股票")
     st.stop()
 
 with st.spinner("正在抓取最新報價..."):
     snaps = fetcher.snapshots(codes)
 
 if not snaps:
-    st.warning("沒有抓到任何報價資料。")
+    st.warning("沒抓到報價資料")
     st.stop()
 
 note_map = {it.code: (it.note or "") for it in items}
@@ -154,7 +148,6 @@ styled = watch_df.style.map(color_change, subset=["漲跌", "漲跌%"]).format({
 st.dataframe(styled, use_container_width=True, hide_index=True)
 
 
-# 訊號統計
 st.subheader("📡 訊號統計")
 s1, s2, s3, s4 = st.columns(4)
 bull_count = sum(1 for r in rows if "多頭" in r["排列"])
