@@ -1,6 +1,6 @@
 """
-AI 預測頁
-==========
+AI 預測頁 (v3 - Plotly 混淆矩陣，不依賴 matplotlib)
+=====================================================
 選股票 + 模型 → 訓練 → 顯示準確率 / 混淆矩陣 / 特徵重要性 / 預測 vs 實際走勢。
 """
 
@@ -25,9 +25,7 @@ st.title("🤖 AI 股價預測")
 st.caption("特徵工程 + Random Forest / LSTM 模型 + 時間序列回測。")
 
 
-# ---------------------------------------------------------------
 # 控制區
-# ---------------------------------------------------------------
 ctrl1, ctrl2, ctrl3 = st.columns([2, 2, 2])
 with ctrl1:
     code = st.text_input("股票代號", value="2330")
@@ -36,7 +34,8 @@ with ctrl2:
 with ctrl3:
     model_choice = st.selectbox(
         "模型",
-        options=["Random Forest (分類)", "LSTM (迴歸)" if HAS_TORCH else "LSTM (需安裝 PyTorch)"],
+        options=["Random Forest (分類)",
+                 "LSTM (迴歸)" if HAS_TORCH else "LSTM (需安裝 PyTorch)"],
         index=0,
     )
 
@@ -51,6 +50,8 @@ with st.expander("⚙️ 進階參數"):
         include_inst = st.checkbox("含三大法人特徵 (twstock)", value=False,
                                    help="需要 twstock 套件，未安裝時自動跳過")
 
+    n_est = max_depth = min_leaf = 0
+    lookback = hidden = epochs = 0
     if model_choice.startswith("Random Forest"):
         b1, b2, b3 = st.columns(3)
         with b1:
@@ -74,9 +75,7 @@ if not run_btn:
     st.stop()
 
 
-# ---------------------------------------------------------------
 # 抓資料
-# ---------------------------------------------------------------
 fetcher = TWStockFetcher()
 with st.spinner("抓取歷史資料..."):
     df = fetcher.history(code, period=period, interval="1d")
@@ -87,9 +86,9 @@ if df.empty:
 st.success(f"✅ 取得 {len(df)} 根日線 ({df.index[0].date()} ~ {df.index[-1].date()})")
 
 
-# ---------------------------------------------------------------
-# 建立特徵 + 訓練 + 評估
-# ---------------------------------------------------------------
+# ==================================================
+# Random Forest 分支
+# ==================================================
 if model_choice.startswith("Random Forest"):
     fb = FeatureBuilder(include_institutional=include_inst,
                         label_type="direction", horizon=int(horizon))
@@ -99,7 +98,9 @@ if model_choice.startswith("Random Forest"):
         st.error(f"❌ 有效樣本太少 ({len(result.X)} 筆)，請拉長資料期間")
         st.stop()
 
-    X_tr, X_te, y_tr, y_te = ModelEvaluator.time_split(result.X, result.y, test_ratio=test_ratio)
+    X_tr, X_te, y_tr, y_te = ModelEvaluator.time_split(
+        result.X, result.y, test_ratio=test_ratio
+    )
 
     model = RandomForestModel(n_estimators=n_est, max_depth=max_depth,
                               min_samples_leaf=min_leaf)
@@ -110,28 +111,43 @@ if model_choice.startswith("Random Forest"):
     y_proba = model.predict_proba(X_te)
     rep = ModelEvaluator.evaluate_classification(y_te.values, y_pred, y_proba)
 
-    # ---------- 績效卡片 ----------
+    # 績效卡片
     st.subheader("📊 模型表現")
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("準確率", f"{rep.accuracy * 100:.1f}%")
-    m2.metric("Precision", f"{rep.precision * 100:.1f}%")
-    m3.metric("Recall", f"{rep.recall * 100:.1f}%")
-    m4.metric("AUC", f"{rep.auc:.3f}" if rep.auc else "—")
+    m1.metric("準確率", f"{rep.accuracy * 100:.1f}%",
+              help="猜對的比例。>52% 才有資訊量")
+    m2.metric("Precision", f"{rep.precision * 100:.1f}%",
+              help="說會漲的裡面，真的漲的比例")
+    m3.metric("Recall", f"{rep.recall * 100:.1f}%",
+              help="真的漲的裡面，被抓出來的比例")
+    m4.metric("AUC", f"{rep.auc:.3f}" if rep.auc else "—",
+              help="0.5 = 隨機；>0.6 有預測力；>0.7 很好")
 
-    # ---------- 混淆矩陣 ----------
+    # 混淆矩陣 - 用 Plotly heatmap (不需要 matplotlib)
     cm = rep.confusion or [[0, 0], [0, 0]]
-    cm_df = pd.DataFrame(cm,
-                         index=["實際↓ 跌", "實際↓ 漲"],
-                         columns=["預測→ 跌", "預測→ 漲"])
-    st.markdown("**🔢 混淆矩陣**")
-    st.dataframe(cm_df.style.background_gradient(cmap="YlOrBr"),
-                 use_container_width=False)
+    st.markdown("**🔢 混淆矩陣**",
+                help="左上=實際跌預測跌 (TN)、右下=實際漲預測漲 (TP)。對角線越大越好")
+    cm_fig = go.Figure(data=go.Heatmap(
+        z=cm,
+        x=["預測→ 跌", "預測→ 漲"],
+        y=["實際↓ 跌", "實際↓ 漲"],
+        text=cm,
+        texttemplate="%{text}",
+        textfont={"size": 18, "color": "#4A3F2C"},
+        colorscale=[[0, "#F5EDDC"], [0.5, "#C28E3F"], [1, "#C0392B"]],
+        showscale=False,
+    ))
+    cm_fig.update_layout(
+        height=280, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#FAF6EE",
+        font=dict(color="#4A3F2C"),
+        margin=dict(l=10, r=10, t=10, b=10),
+    )
+    st.plotly_chart(cm_fig, use_container_width=False)
 
-    # ---------- 特徵重要性 ----------
+    # 特徵重要性
     imp = model.feature_importance()
     imp_df = pd.DataFrame({"feature": list(imp.keys()),
-                           "importance": list(imp.values())}) \
-        .sort_values("importance", ascending=False).head(15)
+                           "importance": list(imp.values())})         .sort_values("importance", ascending=False).head(15)
     fig_imp = px.bar(
         imp_df, x="importance", y="feature", orientation="h",
         color="importance",
@@ -145,14 +161,13 @@ if model_choice.startswith("Random Forest"):
     st.subheader("🔍 Top 15 特徵重要性")
     st.plotly_chart(fig_imp, use_container_width=True)
 
-    # ---------- 預測機率 vs 實際走勢 ----------
+    # 預測機率 vs 實際走勢
     st.subheader("📈 預測機率 vs 實際走勢")
     proba_up_te = y_proba[:, 1]
     plot_df = pd.DataFrame({
         "date": X_te.index,
         "close": df.loc[X_te.index, "Close"].values,
         "prob_up": proba_up_te,
-        "actual": y_te.values.astype(int),
     })
 
     fig2 = make_subplots(rows=2, cols=1, shared_xaxes=True,
@@ -161,7 +176,6 @@ if model_choice.startswith("Random Forest"):
     fig2.add_trace(go.Scatter(x=plot_df["date"], y=plot_df["close"],
                               name="Close", line=dict(color="#4A3F2C", width=1.5)),
                    row=1, col=1)
-    # 在「模型看多機率 > 0.6」的日子加標記
     bull_mask = plot_df["prob_up"] > 0.6
     bear_mask = plot_df["prob_up"] < 0.4
     fig2.add_trace(go.Scatter(
@@ -190,7 +204,7 @@ if model_choice.startswith("Random Forest"):
     fig2.update_yaxes(gridcolor="rgba(74,63,44,0.08)")
     st.plotly_chart(fig2, use_container_width=True)
 
-    # ---------- 最新預測 ----------
+    # 最新預測
     last_row = result.X.iloc[[-1]]
     last_proba = model.predict_proba(last_row)[0]
     st.subheader("🎯 下一日預測")
@@ -200,6 +214,10 @@ if model_choice.startswith("Random Forest"):
     pred_label = "📈 上漲" if last_proba[1] > 0.5 else "📉 下跌"
     pc3.metric("模型判斷", pred_label)
 
+
+# ==================================================
+# LSTM 分支
+# ==================================================
 elif model_choice.startswith("LSTM"):
     if not HAS_TORCH:
         st.error("❌ 需要 PyTorch。請執行：`pip install torch`")
@@ -212,17 +230,18 @@ elif model_choice.startswith("LSTM"):
         st.error(
             f"❌ LSTM 需要至少 100 筆有效樣本，目前只有 **{len(result.X)}** 筆\n\n"
             f"原始日線 {len(df)} 筆，特徵工程後 drop NaN 掉了 {result.dropped_na} 筆。\n\n"
-            f"建議：把「訓練資料期間」拉到 **2y 或 5y**，或關掉「含三大法人特徵」。"
+            f"建議：把「訓練資料期間」拉到 **2y 或 5y**。"
         )
         st.stop()
 
-    X_tr, X_te, y_tr, y_te = ModelEvaluator.time_split(result.X, result.y, test_ratio=test_ratio)
+    X_tr, X_te, y_tr, y_te = ModelEvaluator.time_split(
+        result.X, result.y, test_ratio=test_ratio
+    )
     model = LSTMModel(lookback=lookback, hidden_size=hidden, epochs=epochs)
 
     with st.spinner(f"訓練 LSTM (lookback={lookback}, epochs={epochs})..."):
         model.fit(X_tr, y_tr)
 
-    # 預測整個測試集
     y_pred = model.predict(X_te)
     rep = ModelEvaluator.evaluate_regression(y_te.values, y_pred)
 
@@ -232,7 +251,6 @@ elif model_choice.startswith("LSTM"):
     m2.metric("RMSE (%)", f"{rep.rmse:.3f}")
     m3.metric("方向命中率", f"{rep.direction_hit_pct:.1f}%")
 
-    # 繪圖
     valid = ~np.isnan(y_pred)
     plot_df = pd.DataFrame({
         "date": X_te.index[valid],
@@ -256,6 +274,7 @@ elif model_choice.startswith("LSTM"):
     fig3.update_xaxes(gridcolor="rgba(74,63,44,0.08)")
     fig3.update_yaxes(gridcolor="rgba(74,63,44,0.08)")
     st.plotly_chart(fig3, use_container_width=True)
+
 
 st.caption("⚠️ 模型預測有極高不確定性，僅供研究參考，不可作為交易依據。"
            "金融市場本質非平穩，過去績效不保證未來。")

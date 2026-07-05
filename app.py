@@ -206,6 +206,7 @@ for col, (symbol, name) in zip(cols, INDEX_LIST):
                     label=name,
                     value=f"{last:,.2f}",
                     delta=f"{change:+.2f} ({pct:+.2f}%)",
+                    delta_color="inverse",  # 台股慣例：紅漲綠跌
                 )
             else:
                 st.metric(label=name, value="—", delta="無資料")
@@ -219,10 +220,13 @@ for col, (symbol, name) in zip(cols, INDEX_LIST):
 st.write("")
 st.subheader("📊 系統規模")
 
-@st.cache_resource
 def _load_stats():
-    """讀供應鏈 + 自選股 + 策略註冊表的數量。"""
-    stats = {"nodes": 0, "edges": 0, "themes": 0, "strategies": 0, "watchlist": 0}
+    """讀全市場代號表 + 供應鏈 + 自選股 + 策略註冊表的數量。"""
+    stats = {
+        "market_total": 0, "market_listed": 0, "market_otc": 0,
+        "nodes": 0, "edges": 0, "themes": 0,
+        "strategies": 0, "watchlist": 0,
+    }
     try:
         from industry import SupplyChainGraph
         g = SupplyChainGraph.load_default()
@@ -237,20 +241,37 @@ def _load_stats():
     except Exception:
         pass
     try:
-        from storage import get_db, WatchlistRepo
-        stats["watchlist"] = len(WatchlistRepo(get_db()).codes())
+        from storage import get_db, WatchlistRepo, MasterRepo
+        db = get_db()
+        stats["watchlist"] = len(WatchlistRepo(db).codes())
+        master = MasterRepo(db)
+        stats["market_listed"] = len(master.all_codes(market="TWSE"))
+        stats["market_otc"] = len(master.all_codes(market="TPEX"))
+        stats["market_total"] = stats["market_listed"] + stats["market_otc"]
     except Exception:
         pass
     return stats
 
 stats = _load_stats()
 
-s1, s2, s3, s4, s5 = st.columns(5)
-s1.metric("供應鏈節點", stats["nodes"], help="data/supply_chain.json 中的公司數")
-s2.metric("供應關係", stats["edges"], help="上下游 / 合作邊數")
-s3.metric("題材種類", stats["themes"], help="涵蓋的產業題材")
-s4.metric("可用策略", stats["strategies"], help="strategies/ 中註冊的策略數")
-s5.metric("自選股", stats["watchlist"], help="個人清單 (SQLite)")
+# 全市場沒資料 → 提示更新
+if stats["market_total"] == 0:
+    st.warning(
+        "⚠️ 全市場代號表是空的 — "
+        "請到「📖 使用說明」按「🔄 立即更新代號表」（10-20 秒撈完 ~1700 檔）"
+    )
+
+s1, s2, s3, s4, s5, s6 = st.columns(6)
+s1.metric("🌏 全市場",
+          f"{stats['market_total']:,}" if stats['market_total'] else "—",
+          help=f"上市 {stats['market_listed']} + 上櫃 {stats['market_otc']} 檔。"
+               "資料來自 TWSE / TPEx 公開 OpenAPI，每 7 天自動更新")
+s2.metric("🕸️ 供應鏈精選", stats["nodes"],
+          help="data/supply_chain.json 中的公司數（供應鏈圖譜手工整理的精選重點股）")
+s3.metric("🔗 供應關係", stats["edges"], help="上下游 / 合作邊數")
+s4.metric("🏷️ 題材種類", stats["themes"], help="涵蓋的產業題材")
+s5.metric("⚙️ 可用策略", stats["strategies"], help="strategies/ 中註冊的策略數")
+s6.metric("📋 自選股", stats["watchlist"], help="個人清單 (SQLite)")
 
 
 # ---------------------------------------------------------------
@@ -398,6 +419,7 @@ if go and quick_code:
             "現價",
             f"{snap.last_price:,.2f}",
             delta=f"{snap.change:+.2f} ({snap.change_pct:+.2f}%)",
+            delta_color="inverse",
         )
         cc4.metric("成交量", f"{snap.volume:,}")
         st.info("💡 想看完整 K 線與技術指標？請從左側選單進入「📈 單股查詢」。")

@@ -1,7 +1,7 @@
 """
 產業熱力圖 (Treemap)
 ====================
-依「題材 / 產業」分群，每個方塊大小 = 成交量，顏色 = 漲跌幅。
+依「題材 / 產業」分群，方塊大小 = 成交量，顏色 = 漲跌幅。
 支援切換範圍：供應鏈 / 上市 / 上櫃 / 全市場。
 """
 
@@ -49,7 +49,7 @@ with ctrl4:
     refresh = st.button("🔄 重新抓取", use_container_width=True)
 
 
-def _get_codes_for_scope(scope_key: str):
+def _get_codes_for_scope(scope_key):
     if scope_key.startswith("供應鏈"):
         return [c for c in graph.companies() if c.replace(".", "").isdigit()]
     try:
@@ -141,8 +141,10 @@ down = (df["漲跌%"] < 0).sum()
 flat = total - up - down
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("總檔數", total)
-m2.metric("上漲", f"{up} 檔", delta=f"{up/total*100:.0f}%")
-m3.metric("下跌", f"{down} 檔", delta=f"-{down/total*100:.0f}%")
+m2.metric("上漲", f"{up} 檔", delta=f"{up/total*100:.0f}%",
+          delta_color="inverse")
+m3.metric("下跌", f"{down} 檔", delta=f"-{down/total*100:.0f}%",
+          delta_color="inverse")
 m4.metric("平盤", f"{flat} 檔")
 
 group_col = "題材" if group_by == "依題材" else "產業"
@@ -195,8 +197,29 @@ group_perf = df.groupby(group_col).agg(
     平均漲跌=("漲跌%", "mean"),
     成員數=("代號", "count"),
 ).round(2).sort_values("平均漲跌", ascending=False).reset_index()
+
+
+# 用純 CSS 著色（不需要 matplotlib）
+def _color_perf(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return ""
+    if f > 3:
+        return "background-color: #C0392B; color: #FFF8EA; font-weight: 600;"
+    if f > 1:
+        return "background-color: #E8A875; color: #4A3F2C; font-weight: 600;"
+    if f > 0:
+        return "background-color: #F5DDBB; color: #4A3F2C;"
+    if f > -1:
+        return "background-color: #DDE9DA; color: #4A3F2C;"
+    if f > -3:
+        return "background-color: #7CB893; color: #FFF8EA;"
+    return "background-color: #2C7A4E; color: #FFF8EA; font-weight: 600;"
+
+
 st.dataframe(
-    group_perf.style.background_gradient(subset=["平均漲跌"], cmap="RdYlGn_r"),
+    group_perf.style.map(_color_perf, subset=["平均漲跌"]),
     use_container_width=True, hide_index=True,
 )
 
